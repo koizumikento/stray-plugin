@@ -45,6 +45,9 @@ Choose depth from the evidence structure and requested result. Words such as "de
    - For a focused question, identify the authoritative sources and claims that need support.
    - For independent tracks or material conflicts, name the questions, dependencies, source priorities, and verification criteria for each track before synthesis.
    - Respect the user's time and search limits. Stop gathering when the important claims and conflicts are covered and further searches add only duplicates or weaker evidence; retain gaps rather than claiming completeness.
+   - If the field's search terms or key sources are unfamiliar, consider this optional pass.
+     1. Find the terms specialists use and where they publish. Use surveys, guides, or practitioners' write-ups to find leads, then follow references, later citations, or other work by the same authors to reach primary sources.
+     2. Keep the user's material conditions in the research questions and check which passage in a primary source addresses each one. Record the URL and the relevant section, page, or line. If you stop before a condition is verified, report what remains unverified and why.
 3. Delegate only when independent tracks justify it and the available tools, authorization, and information sensitivity permit it.
    - Keep small or coupled work local; delegation is optional and does not require custom agent files.
    - Give each delegated track its question, scope, preferred sources, exclusions, and expected evidence. Require links/dates, source limitations, conflicts, and uncertainty with the findings.

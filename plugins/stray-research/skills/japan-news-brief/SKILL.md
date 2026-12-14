@@ -8,8 +8,6 @@ compatibility: "Requires internet access and a browsing-capable Codex environmen
 
 Create a concise roundup of the latest Japanese news in a fixed format. Start from live web research every time, anchor all time references in JST, and prefer major Japanese news organizations over blogs, newsletters, or social posts.
 
-When sub-agents are available, prefer using them to split outlet research in parallel and keep the parent agent focused on selection, cross-checking, and final synthesis. If sub-agents are unavailable, fall back to single-agent execution without changing the output format.
-
 Use this skill when the user wants:
 
 - a summary of today's Japanese news
@@ -44,11 +42,8 @@ Use this skill when the user wants:
    - Stop if the user is really asking for a single-topic deep dive rather than a roundup.
 
 2. Choose the execution shape before gathering sources.
-   - If sub-agents are available, use them preferentially for bounded source-collection tasks.
-   - Give each sub-agent a narrow outlet batch such as NHK plus 47NEWS, Nikkei plus business coverage, and national papers plus wire follow-up.
-   - Keep ownership clear: sub-agents collect candidate headlines, links, dates, and short factual notes only.
-   - Keep final judgment with the parent agent. The parent decides which stories matter, resolves duplicates, and writes the brief.
-   - If sub-agents are unavailable, continue in one agent and gather the same evidence directly.
+   - Gather sources directly unless parallel collection across independent outlets materially helps and delegation is permitted.
+   - Share only the public topic, JST window, and assigned outlets. Request headlines, URLs, dates, and short factual notes. Verify the evidence, deduplicate stories, and write the final brief yourself.
 
 3. Gather current evidence from the preferred source set.
    - Browse current pages first. Do not answer from memory.
@@ -85,9 +80,7 @@ Use this skill when the user wants:
 ## Guardrails
 
 - Do not skip web research. This skill is current by definition.
-- Prefer sub-agents when available, but do not fail just because they are unavailable.
 - Do not rely on one outlet for the whole brief.
-- Do not let sub-agents write the final brief independently; the parent agent must integrate and normalize the output.
 - Do not present editorial framing as confirmed fact.
 - Do not turn the roundup into a long essay.
 - Do not hide uncertainty when stories are still moving.

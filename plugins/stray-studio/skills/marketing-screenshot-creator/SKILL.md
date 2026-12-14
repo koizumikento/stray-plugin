@@ -49,9 +49,8 @@ Use this skill when the user needs screenshots for:
 
 5. Capture the screenshots.
    - Use the app or page state that best demonstrates the requested message.
-   - Re-run captures when the framing is off, the content is cut off, or the composition is distracting.
-   - Use at most two recapture passes for framing, crop, or readability issues.
-   - If the shot still fails, stop and name the blocker: unavailable app state, missing asset, viewport constraint, text density, or need for product/UI changes.
+   - Recheck sanitization before each recapture. Correct framing, clipping, or readability while the evidence supports a new adjustment within the authorized time and cost.
+   - If attempts repeat the same defect, reassess the cause. When no safe correction remains, withhold that shot, explain the blocker, and finish other independent captures.
    - Prefer repeatable capture steps over manual one-off tweaking.
 
 6. Polish only what improves clarity.

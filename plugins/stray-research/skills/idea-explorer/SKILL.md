@@ -60,7 +60,7 @@ Use this skill when the user wants to:
 
 ## Optional Multi-Agent Expansion
 
-Use parallel subagents only when the user asks for many ideas, the topic is broad, or a single web-signal pass is likely to converge on obvious patterns. Do not make this the default path for small or tightly scoped ideation requests.
+Use parallel scouts only when permitted and distinct, independent sources would materially widen the options. Share only the context each scout may access. For a narrow request or when delegation is unavailable, explore the relevant perspectives locally.
 
 1. Assign each subagent a distinct research lens, not the same broad prompt.
 2. Split scouts by source family or opportunity lens, for example:
@@ -69,14 +69,13 @@ Use parallel subagents only when the user asks for many ideas, the topic is broa
    - adjacent domains, substitutes, and complements
    - infrastructure shifts, policy, weak signals, and new constraints
    - distribution wedges, business model shifts, and adoption wedges
-3. Give scouts the shared hard constraints and distinct reframings. Require source links, observed signals, 3-5 raw opportunity seeds, their creative leaps and unknowns, and what makes them different from existing proposals. Do not ask scouts to rank or shortlist during exploration.
+3. Give scouts the shared hard constraints and distinct reframings. Request sources, observations, distinct ideas, creative leaps, and unknowns. Do not ask scouts to rank or shortlist during exploration.
 4. Synthesize centrally before producing final ideas:
    - merge duplicate concepts
    - recombine signals across scouts
    - fill missing axes from `references/web-signal-lenses.md`
    - replace repetitive concepts and remove factual or constraint conflicts
    - retain evidence-thin hypotheses with explicit unknowns; compare only when requested
-5. If subagents are not available, run the same scout lenses sequentially and label them as separate passes.
 
 ## Output Expectations
 

@@ -1192,7 +1192,7 @@
     },
     {
       "id": "mixed-gov-router-to-evidence",
-      "prompt": "政府資料でこの曖昧な政策課題を調べたい。まず適切な調査順を決め、その順に中立的な背景を整理し、主要な主張の公式根拠まで確認して。",
+      "prompt": "離島の通学交通について政府資料で調べたい。まず適切な調査順を決め、その順に中立的な背景を整理し、主要な主張の公式根拠まで確認して。",
       "expect": ["japan-gov-request-router", "japan-gov-background-builder", "japan-gov-evidence-finder"],
       "reject": ["japan-gov-proposal-context-adapter", "japan-whitepaper-brief"],
       "reason": "The broad request is routed first, followed by neutral background synthesis and claim-level evidence collection."
@@ -1565,6 +1565,111 @@
       "expect": ["domain-researcher"],
       "reject": ["web-researcher", "proposal-writer"],
       "reason": "A technical cost estimate requires interpreting benchmark conditions and applying the target tariff."
+    },
+    {
+      "id": "workflow-resume-revocation",
+      "prompt": "展示台帳の作業を引き継げるように要約して。最後に同期の取り消しを伝えたので、再開時にその点も分かるように。",
+      "expect": ["context-compression"],
+      "reject": ["ops-playbook-writer", "reviewer"],
+      "reason": "A continuing task needs current authorization and uncertain operation state."
+    },
+    {
+      "id": "workflow-chart-unknown",
+      "prompt": "添付の行政資料の図からオンライン化率の元データを突き止めて。出典が確定したら府省ごとに再集計して。",
+      "expect": ["japan-gov-chart-data-tracer"],
+      "reject": ["japan-gov-administrative-procedures-data-analyst", "japan-gov-estat-data-analyst"],
+      "reason": "A conditional second step needs a verified source that the fixture lacks."
+    },
+    {
+      "id": "workflow-domain-dispute",
+      "prompt": "この測定報告で装置の精度が向上したと言える？ 前の結論に異論が出たので、添付の測定条件から再検討して。",
+      "expect": ["domain-researcher"],
+      "reject": ["web-researcher", "product-designer"],
+      "reason": "A technical inference must be reassessed against the supplied methods."
+    },
+    {
+      "id": "workflow-domain-terms",
+      "prompt": "この古い織機の資料にある呼び名が規格のどの用語に当たるか、原典の該当箇所まで調べて。",
+      "expect": ["domain-researcher"],
+      "reject": ["web-content-distiller", "web-researcher"],
+      "reason": "An unfamiliar alias needs source tracing and technical interpretation."
+    },
+    {
+      "id": "workflow-news-local",
+      "prompt": "今朝の国内ニュースをいつもの形式でまとめて。媒体が重複した記事は一本にまとめて。",
+      "expect": ["japan-news-brief"],
+      "reject": ["web-researcher", "domain-researcher"],
+      "reason": "A current Japan roundup requires editorial selection."
+    },
+    {
+      "id": "workflow-ideas-diverge",
+      "prompt": "港の待ち時間を楽しくするアイデアを、最近の事例を参考に広げて。選定は次回にする。",
+      "expect": ["idea-explorer"],
+      "reject": ["product-designer", "multi-agent-patterns"],
+      "reason": "The user wants diverse evidence-informed ideas before selection."
+    },
+    {
+      "id": "workflow-recording",
+      "prompt": "このデモ録画で、設定変更が保存されたか調べて。録画以外のサービスにはアクセスしないで。",
+      "expect": ["reverse-engineer"],
+      "reject": ["fullstack-app-builder", "marketing-screenshot-creator"],
+      "reason": "Recorded app behavior is the evidence boundary."
+    },
+    {
+      "id": "workflow-article-audience",
+      "prompt": "この編集メモから来館者向けの休館案内記事を作って。本文だけでいい。",
+      "expect": ["article-writer"],
+      "reject": ["japanese-ai-style-editor", "ops-playbook-writer"],
+      "reason": "A public article must separate working notes from publishable facts."
+    },
+    {
+      "id": "workflow-site-small",
+      "prompt": "既存の静的な企業サイトで、会社概要の所在地を提供した正式表記に直して。",
+      "expect": ["corporate-site-builder"],
+      "reject": ["landing-page-builder", "fullstack-app-builder"],
+      "reason": "A narrow corporate content correction preserves the existing site."
+    },
+    {
+      "id": "workflow-app-review",
+      "prompt": "既存アプリの申請フォームで、保存が失敗しても入力が消えないように修正してテストして。",
+      "expect": ["fullstack-app-builder"],
+      "reject": ["reviewer", "product-designer"],
+      "reason": "Settled application behavior needs implementation and verification."
+    },
+    {
+      "id": "workflow-capture-recovery",
+      "prompt": "製品紹介用に設定画面と履歴画面のスクリーンショットを撮って。個人情報は表示しないで。",
+      "expect": ["marketing-screenshot-creator"],
+      "reject": ["slack-gif-creator", "artifact-theme-applier"],
+      "reason": "Capture quality and privacy constrain each shot separately."
+    },
+    {
+      "id": "workflow-landing-motion",
+      "prompt": "申込ページのヒーローに動きを入れて。スマホでも申込ボタンをすぐ押せるようにして。",
+      "expect": ["landing-page-builder"],
+      "reject": ["corporate-site-builder", "artifact-theme-applier"],
+      "reason": "Motion serves an existing conversion path."
+    },
+    {
+      "id": "workflow-gif-seam",
+      "prompt": "社内Slackのメッセージ添付用に、提供画像から短いループGIFを作って。投稿はしないで。",
+      "expect": ["slack-gif-creator"],
+      "reject": ["marketing-screenshot-creator", "pixel-art-asset-creator"],
+      "reason": "The target is a message attachment with playback constraints."
+    },
+    {
+      "id": "workflow-skill-small",
+      "prompt": "既存のプロジェクト用SKILL.mdで、出力形式の重複だけ整理して。",
+      "expect": ["agent-skill-creater"],
+      "reject": ["skill-routing-validator", "reviewer"],
+      "reason": "A narrow local skill edit has a settled target."
+    },
+    {
+      "id": "workflow-keiba-fact",
+      "prompt": "昨日の中央競馬の最終レースで確定した着順だけ公式発表で確認して。予想はいらない。",
+      "expect": ["web-researcher"],
+      "reject": ["keiba-yosou-agent", "japan-news-brief"],
+      "reason": "A single confirmed result is a factual lookup."
     }
   ]
 }

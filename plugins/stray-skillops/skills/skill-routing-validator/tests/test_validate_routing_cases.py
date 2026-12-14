@@ -381,6 +381,80 @@ def test_openai_metadata_accepts_optional_contained_assets(tmp_path: Path) -> No
     assert validator.validate_openai_yaml(metadata) == []
 
 
+def test_sibling_links_are_checked_within_plugin(tmp_path: Path) -> None:
+    plugin = tmp_path / "plugins" / "fixture"
+    skill = plugin / "skills" / "builder" / "SKILL.md"
+    write_skill(skill)
+    sibling = plugin / "skills" / "design" / "references" / "guide notes.md"
+    sibling.parent.mkdir(parents=True)
+    sibling.touch()
+    text = """[design](../design/references/guide%20notes.md#rules)
+[core](references/check.md#intro)
+[site](https://example.org/references/ignored.md)
+[heading](#here)
+```md
+[example](references/example.md)
+```
+"""
+    assert validator.local_references(text) == [
+        "../design/references/guide notes.md", "references/check.md"
+    ]
+    errors = validator.validate_local_references(skill, text, tmp_path)
+    assert len(errors) == 1 and "missing local reference references/check.md" in errors[0]
+    sibling.unlink()
+    errors = validator.validate_local_references(skill, text, tmp_path)
+    assert any("missing local reference ../design/references/guide notes.md" in e for e in errors)
+    errors = validator.validate_local_references(skill, "[other](../../../other/readme.md)", tmp_path)
+    assert len(errors) == 1 and "escapes plugin" in errors[0]
+    errors = validator.validate_local_references(skill, "[bad](references/a%00.md)", tmp_path)
+    assert len(errors) == 1 and "invalid local reference" in errors[0]
+
+
+@pytest.mark.parametrize("route", [["b", "a"], ["c"], []])
+def test_same_prompt_cannot_disagree_on_order_or_no_skill(route: list[str]) -> None:
+    payload = valid_case_payload()
+    payload["cases"].append({
+        "id": "variation", "prompt": " Do A, then B. ", "expect": route,
+        "reject": ["a"] if "a" not in route else ["c"], "no_skill": not route,
+        "reason": "Conflicting expectation.",
+    })
+    errors, _ = validator.validate_routing_payload(payload, {"a", "b", "c"})
+    assert errors == ["case variation: conflicting ordered route for same prompt as ordered"]
+
+
+def test_workflow_rubric_joins_both_directions(tmp_path: Path) -> None:
+    path = tmp_path / "cases.md"
+    payload = valid_case_payload()
+    payload["cases"][0]["id"] = "workflow-ordered"
+    header = "| Routing case ID | Fixture |\n|---|---|\n"
+    path.write_text(header + "| `workflow-ordered` | A |\n| `single` | B |\n")
+    errors, _ = validator.validate_routing_payload(payload, {"a", "b", "c"}, workflow_cases=path)
+    assert not errors
+    path.write_text(header + "| `old` | A |\n| `old` | B |\n| broken | C |\n")
+    errors, _ = validator.validate_routing_payload(payload, {"a", "b", "c"}, workflow_cases=path)
+    assert any("unknown workflow case ID old" in e for e in errors)
+    assert any("duplicate workflow case ID old" in e for e in errors)
+    assert any("missing workflow case ID workflow-ordered" in e for e in errors)
+    assert any("malformed workflow case ID" in e for e in errors)
+    path.write_text(header)
+    assert any("no workflow cases" in e for e in validator.validate_workflow_cases(path, set()))
+
+
+def test_custom_inventory_only_checks_explicit_rubric(tmp_path: Path) -> None:
+    cases = tmp_path / "custom.json"
+    payload = json.loads((SCRIPT.parents[1] / "references" / "routing-cases.json").read_text())
+    for case in payload["cases"]:
+        case["id"] = "custom-" + case["id"]
+    cases.write_text(json.dumps(payload))
+    command = [sys.executable, str(SCRIPT), "--cases", str(cases)]
+    result = subprocess.run(command, capture_output=True, text=True)
+    assert result.returncode == 0, result.stderr
+    result = subprocess.run(
+        [*command, "--workflow-cases", str(tmp_path / "missing.md")], capture_output=True, text=True
+    )
+    assert result.returncode == 1 and "cannot read workflow cases" in result.stderr
+
+
 def test_repository_validator_reports_structural_only_runtime_status() -> None:
     result = subprocess.run(
         [sys.executable, str(SCRIPT)],

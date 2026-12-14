@@ -28,12 +28,14 @@ Validate a local skill set as a routing system. Make intended prompts, neighbori
    - Prefer a small high-signal set over paraphrase-heavy volume.
 3. Maintain the versioned case inventory.
    - In this checkout, store schema-versioned cases in `references/routing-cases.json` with unique IDs, prompt, expected skills, rejected skills, and a short reason. For another repository, use its existing case inventory or a task-local result; do not write into the installed plugin cache.
-   - Treat `expect` as an ordered handoff sequence. Keep its skill names unique.
+   - Treat `expect` as an ordered handoff sequence. Keep its skill names unique. If different conditions change the route, state those conditions in the prompt. Identical prompts after trimming must agree on the route.
+   - Give each `workflow-` ID one row in the shared Markdown rubric under `Routing case ID`, with the ID in backticks. Other cases may also have a row. Every row must identify a distinct case in the JSON.
    - Represent an intentional no-skill result with an empty `expect` array and `no_skill: true`; still list the nearest specialist skills in `reject`.
    - Give every skill in the selected scope both positive coverage and reject coverage.
 4. Run deterministic validation.
    - For this marketplace checkout, run `uv run --with pyyaml python plugins/stray-skillops/skills/skill-routing-validator/scripts/validate_routing_cases.py` from its root; otherwise use a Python 3 runner with PyYAML installed.
    - For another repository or an installed plugin, use that repository's existing validator or inspect the selected files directly. Report which mechanical checks were unavailable; running the bundled CLI against its own checkout does not validate the user's repository.
+   - The default inventory is checked against the shared workflow rubric. For a separate inventory use `--cases PATH`, adding `--workflow-cases PATH` only for its matching rubric. Keep local Markdown links, including sibling skill references, inside the plugin. Put illustrative paths in fenced examples.
    - Treat missing skills, name/path mismatch, malformed or duplicate-key JSON/YAML, overlong descriptions, broken local references, marketplace/manifest drift, invalid companion metadata, stale README inventory, missing case coverage, and contradictory expectations as failures.
 5. Evaluate routing behavior.
    - For synthetic completion, evidence, prompt-repair, reference-loading, delegation, and design-handoff regressions, use [workflow validation cases](references/workflow-validation-cases.md) alongside the routing inventory. Their required outcomes and failure conditions evaluate execution beyond skill selection.

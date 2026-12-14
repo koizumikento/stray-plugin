@@ -41,9 +41,9 @@ Use this skill when a conversation or task has grown large enough that the next 
    - note dates or versions when facts may change
    - label important statements as observed, user-provided, inferred, or still unverified
    - retain the last verification time for volatile external state and active processes
-3. Compress only the newest or least useful detail:
-   - keep durable facts
-   - drop repetition, chatter, and dead ends
+3. Compress redundant, superseded, or recoverable detail first:
+   - preserve the latest correction, its effect on earlier decisions, and current authorization even when they arrived just before compression
+   - distinguish a failed action from one with an unknown outcome. For an uncertain write, retain its target, any safe status lookup, and retry restrictions. Require a status check and current authorization before replay. A timeout alone cannot establish failure.
    - do not regenerate the entire summary if only one span changed
 4. Write the compressed state in a structured form:
    - Return the summary in the conversation unless the user explicitly requests file output or applicable repository instructions explicitly require file output. Without either requirement, do not create, modify, or append to any file for context compression.

@@ -5,13 +5,9 @@ description: "Use when implementing or debugging a shipped app flow, including A
 
 # Fullstack App Builder
 
-Build or modify a full-stack application in the current repository and carry the work through implementation, validation, and handoff. Treat an app feature as an end-to-end user flow spanning the surface, server behavior, data, security, and operational checks.
-
-Own the flow within this one skill. Consider UI state, business rules, persistence, communication, and asynchronous work as needed; do not turn them into separate skills or require an agent per area. An API-only or database-only change serving the app still belongs here and does not require UI edits. Scaffold an app only when implementation is requested and no app exists.
+Own the requested web, mobile, or desktop app flow through implementation, validation, and handoff. Cover the affected layers together. API-only and database-only changes serving the app need no UI edits. Standalone services, libraries, protocol design, and product strategy are outside scope.
 
 ## Scope And Routing
-
-Implement requested web, mobile, or desktop app flows, including API-only or database-only changes serving that flow. Standalone services, libraries, protocol design, and product strategy are outside this skill.
 
 - Route primarily Slack-specific work to `slack-app-builder`, static corporate sites to `corporate-site-builder`, conversion pages to `landing-page-builder`, and standalone IaC to `iac-builder`. Keep supporting IaC and embedded specialist surfaces here when the user requested a broader app flow.
 - Route test-design-only work to `test-design-strategist`, findings-first reviews to `reviewer` or `security-preflight`, and visual-only work to `artifact-theme-applier`, `marketing-screenshot-creator`, or `brand-designer`.
@@ -21,9 +17,8 @@ Implement requested web, mobile, or desktop app flows, including API-only or dat
 
 ## Reference Loading
 
-1. Inspect the request and relevant code, then read references for the decisions or failures involved before designing or changing that behavior. Do not load all references or visit them in a fixed order. A small edit fully determined by existing code may need none.
-2. Add references as new evidence reveals another concern. For example, a UI inconsistency traced to concurrent writes needs the data reference before choosing a fix. Read the relevant portions; reread only when content changed or needed context is missing.
-3. Use the table to choose references, combining domain, surface, and language guidance only when each matters. Follow clear repository conventions and preserve the end-to-end flow.
+1. Inspect the request, applicable guidance, and affected code. Before making each decision, select only the relevant rows below. A small edit fully determined by existing code may need none.
+2. Combine domain, surface, and language guidance when needed. Revisit the selection as evidence changes, such as a UI issue traced to concurrent writes. Reread only changed or missing context.
 
 | Read when | Reference |
 |---|---|
@@ -35,7 +30,7 @@ Implement requested web, mobile, or desktop app flows, including API-only or dat
 | Creating or changing a Windows app target that needs Windows SDK setup, API/WinUI discovery, package identity, MSIX/signing, or app UI validation with winapp CLI | `references/windows-winapp-cli.md`; combine with desktop and language guidance only where applicable |
 | Scaffolding, adding or moving source files, or choosing their placement | [Source layout](../../references/source-layout.md) |
 | Introducing or changing meaningful constants, deployment settings, defaults, overrides, or secret delivery | [Constants and configuration](../../references/constants-and-configuration.md); classify ownership, source, visibility, validation, and change timing before editing |
-| Starting a new app or establishing major module structure; changing business invariants, business permission rules, state transitions, use-case orchestration, or architecture; adding or reorganizing modules, packages, shared code, or execution boundaries; investigating rules that differ between entry points | `references/application-architecture.md` |
+| Starting an app, establishing or reorganizing modules, changing business rules, permissions, state transitions or orchestration, or investigating inconsistent entry points | `references/application-architecture.md` |
 | Implementing or diagnosing AI feature behavior, model/retrieval/tool integration, workflow/agent control, context, or AI-specific verification | `references/ai-feature-implementation.md`; combine with identity, data, API, or async guidance only where those decisions also change |
 | Changing schema, queries, persistence, or migrations; diagnosing concurrency, data integrity, or database performance | `references/data-persistence.md` |
 | Adding or changing the app's infrastructure, including initial scaffolding, compute, storage, or monitoring | [Shared IaC baseline](../../references/iac-baseline.md), before the first design or edit; select applicable controls even when the request does not list them |
@@ -51,14 +46,12 @@ Implement requested web, mobile, or desktop app flows, including API-only or dat
 
 ## Workflow
 
-1. Trace the requested flow and affected callers, state, persistence, permissions, and platform boundaries. Identify the owning modules, public entry points, and dependency rules. Reuse a supplied design's settled scope, constraints, acceptance conditions, evidence, and existing authorization; reopen only material gaps, stale evidence, or contradictions with the implementation. Select references for the decisions involved; a small edit may need none. Look for related partial implementations, placeholders, and repository conventions before adding code.
+1. Trace the requested flow and its callers through the owning modules, state, persistence, permissions, and platform boundaries. Identify related partial work and placeholders. Reuse settled scope, constraints, acceptance conditions, evidence, and authorization. Reopen only material gaps, stale evidence, or conflicts with the implementation.
 2. Design the smallest coherent change. Identify the authoritative state, business invariant, atomic update, acceptance versus completion, and relevant loading, error, empty, offline, retry, and rollback behavior. When splitting work, define outcomes, boundary contracts, and dependency order rather than assigning tasks by code layer. Reuse existing specs or tests rather than requiring a design document for each area. State assumptions that preserve data and user escape hatches.
-   - Before introducing or changing meaningful fixed values or settings, apply [constants and configuration](../../references/constants-and-configuration.md). Distinguish code-owned constants, deployment/operational settings, tenant preferences, secrets, and content; choose their existing owner and configuration boundary. Do not hide deployment values in named constants or externalize every literal.
-   - Before implementing a new app or establishing major module structure, complete Initial Design Check in [application architecture](references/application-architecture.md). Identify the main user flows, responsibility owners, dependency direction, folder layout, and material assumptions; verify that the structure supports the requirements. A folder tree alone does not complete this check. Start from user-supplied structure and constraints; resolve concrete contradictions or material gaps before affected implementation. Reuse a settled design whose relevant assumptions still hold.
-   - Before each file addition, choose the owning directories using [source layout](../../references/source-layout.md). Follow framework placement rules and organize by feature or responsibility from the outset. Do not substitute classification-prefixed filenames for folders without a concrete reason; existing prefix usage alone does not justify adding more.
-   - During implementation, apply the design reassessment triggers in the architecture reference before accumulating local exceptions to a broken premise. Pause only affected implementation, resolve the cause within existing scope and authority, and continue independent authorized work.
-   - For AI flows, apply `references/ai-feature-implementation.md`: preserve settled control boundaries, scope adaptive actions, verify actual outcomes, and keep authorization and business invariants outside model judgment. Do not add agents, workers, memory services, or frameworks without a demonstrated need.
-   - Before adding or materially expanding recurring execution, polling, or event-driven background infrastructure, apply the necessity, workload, cost, and operations checks in `references/async-workflows.md`, even when no infrastructure files change.
+   - Apply the table's configuration and source layout rules before introducing settings or files. Keep values with their owners and group files by responsibility.
+   - For a new app or major module structure, run the architecture reference's Initial Design Check. Reuse valid decisions. Reassess broken premises during implementation before adding exceptions, continuing unaffected work.
+   - For AI features, preserve settled control boundaries and enforce permissions and business invariants outside model judgment. Require evidence before adding agents, infrastructure, or frameworks.
+   - Check necessity, workload, cost, and operations before adding or expanding recurring or background work.
    - If new ongoing execution or a material increase in frequency, workload, cost, or operational responsibility is outside existing authorization, present the concrete proposal and obtain user agreement before implementing that part. Reuse authorization covering the same trigger, targets, frequency, and effects; do not ask again for explicitly requested recurrence or repairs within an approved workload. Continue independent authorized work while the decision is pending.
 3. Implement all affected layers. Include applicable schema, session/auth, authorization, platform bridges, migrations, asynchronous work, and UI. Update existing authoritative documentation when the change makes its behavior, configuration, or operating instructions inaccurate. Primary actions must persist, navigate, invalidate state, and surface errors as intended. Remove misleading stubs unless explicitly requested; enforce validation and authorization on the server, not only the client.
    - Before editing specifications, inspect related documents and the repository's documentation structure; update the owning document's relevant section first. Group related behavior by the domain or responsibility readers need to understand and maintain together; do not create a specification file per feature, issue, or PR.
@@ -76,13 +69,12 @@ Implement requested web, mobile, or desktop app flows, including API-only or dat
    - Stop only the action lacking a safe next step, required input, capability, or authorization; continue independent authorized work. Identify whether the gap is ambiguity, missing context/harness, stalled repair, or an external blocker. Do not claim completion with required checks or confirmed in-scope defects unresolved.
    - Before final handoff, reconcile residual findings against the authorized deliverable. In an ongoing repair, continue confirmed in-scope fixes and checks rather than ending with a findings list; preserve an explicit findings-only restriction and report out-of-scope work separately.
 
-5. Run an independent review after implementation and validation.
-   - Start a fresh subagent dedicated to review and instruct it to use the `reviewer` skill in review-only mode.
-   - Give the reviewer the user request, acceptance criteria, relevant repository guidance, current diff or changed files, and validation evidence. Do not give it the builder's conclusions or ask it to edit.
+5. Review the validated changes.
+   - When delegation is permitted and available, use a fresh subagent with the `reviewer` skill in review-only mode. Share only the necessary, authorized request context, acceptance criteria, guidance, changes, and validation evidence. Withhold builder conclusions and prohibit edits.
    - Require findings-first output with concrete file, line, screen, or artifact evidence. Treat optional improvements, unsupported concerns, and questions separately from confirmed actionable findings.
    - Default to one review plus one focused correction check when fixes are needed. Fix confirmed in-scope findings, rerun the relevant validation, and have the reviewer check the corrections and affected behavior; do not restart a full review by default.
    - Add review passes only for new material changes or unresolved confirmed findings, and state the reason. Apply step 4 to stalled repairs; a pass count never makes an unresolved defect acceptable or turns optional suggestions into required work.
-   - If subagents are unavailable, perform self-review and all feasible validation, then disclose that independent review was not performed. If the user explicitly required independent review, finish the available work and report that requirement as unmet instead of claiming completion.
+   - When delegation is unavailable, prohibited, or would disclose restricted material, self-review and run feasible checks. Disclose the lack of independent review. If it was required, report that condition as unmet.
    - When a finding needs a material product decision, unapproved external or destructive action, or scope expansion, complete independent work and report the specific blocker. Reuse authorization already covering the action and target.
 
 6. Hand off the user-visible result, material decisions, validation and review evidence, residual findings, and unverified requirements. Include the usable route/URL/command, relevant migration or reload caveats, and independent review pass count or unavailability. For affected ongoing workloads, report the agreed trigger, frequency, scope, cost assumptions, owner, and stop procedure. Distinguish implemented, reviewed, merged, deployed, and migrated status. A required review or check that could not run remains an unmet requirement.

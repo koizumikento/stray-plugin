@@ -52,8 +52,7 @@ Use this skill when the user asks for:
    - Favor a compact, readable loop over a high-resolution file with visual noise.
 
 6. Validate the result.
-   - Confirm the GIF is readable at its intended display size.
-   - Confirm the loop lands within the first second and loops cleanly.
+   - Play the exported GIF at its intended display size and encoded timing for at least two cycles. Check first-second readability and the last-to-first transition for jumps or unintended holds. If playback is unavailable, report motion quality as unverified and continue the file checks.
    - Inspect and report actual pixel dimensions, encoded byte size, frame count, frame timing or total duration, and format; compare each measurable property with the live constraints for the selected Slack path.
    - Only when the user explicitly requests or approves an upload test, test the file in the intended Slack workspace without posting it publicly; otherwise treat the upload path as unverified.
    - If the result is too large or muddy, change only one variable at a time: crop, timing, or palette.

@@ -8,6 +8,7 @@ import json
 import re
 import sys
 from pathlib import Path
+from urllib.parse import unquote
 
 import yaml
 from yaml.constructor import ConstructorError
@@ -486,25 +487,36 @@ def inventory_skill_paths(root: Path) -> tuple[list[Path], list[str]]:
 
 
 def local_references(text: str) -> list[str]:
-    """Return one-hop repo-local artifact references from a SKILL.md body."""
-    references = {match.group("path") for match in LOCAL_REF_RE.finditer(text)}
+    """Check inline artifact paths and local Markdown links outside fenced examples."""
+    text = re.sub(r"(?ms)^ {0,3}(`{3,}|~{3,})[^\n]*\n.*?^ {0,3}\1[ \t]*$", "", text)
+    references = set()
     for match in MARKDOWN_LINK_RE.finditer(text):
-        target = match.group("target").strip("<>").split("#", 1)[0]
-        local = LOCAL_REF_RE.fullmatch(target)
-        if local:
-            references.add(local.group("path"))
+        target = re.split(r"[?#]", match.group("target").strip("<>"), maxsplit=1)[0]
+        if target and not re.match(r"^(?:[a-zA-Z][\w+.-]*:|//)", target):
+            references.add(unquote(target))
+    # Avoid interpreting a link fragment or part of an external URL as a second file.
+    for match in LOCAL_REF_RE.finditer(MARKDOWN_LINK_RE.sub("", text)):
+        references.add(match.group("path").split("#", 1)[0])
     return sorted(references)
 
 
 def validate_local_references(path: Path, text: str, root: Path) -> list[str]:
     errors: list[str] = []
     resolved_root = root.resolve()
+    plugin_root = path.parents[2].resolve() if path.parent.parent.name == "skills" else resolved_root
     for relative in local_references(text):
-        candidate = (path.parent / Path(relative)).resolve()
+        try:
+            candidate = (path.parent / relative).resolve()
+        except (OSError, RuntimeError, ValueError) as exc:
+            errors.append(f"{path}: invalid local reference {relative!r}: {exc}")
+            continue
         try:
             candidate.relative_to(resolved_root)
         except ValueError:
             errors.append(f"{path}: local reference escapes repository: {relative}")
+            continue
+        if not candidate.is_relative_to(plugin_root):
+            errors.append(f"{path}: local reference escapes plugin: {relative}")
             continue
         if not candidate.exists():
             errors.append(f"{path}: missing local reference {relative}")
@@ -584,6 +596,8 @@ def string_list(
 def validate_routing_payload(
     payload: object,
     skills: set[str],
+    *,
+    workflow_cases: Path | None = None,
 ) -> tuple[list[str], dict[str, int]]:
     errors: list[str] = []
     stats = {"cases": 0, "multi_skill": 0, "no_skill": 0}
@@ -605,6 +619,7 @@ def validate_routing_payload(
     stats["cases"] = len(cases)
 
     ids: set[str] = set()
+    routes: dict[str, tuple[str, list[str]]] = {}
     positive: set[str] = set()
     rejected: set[str] = set()
     for index, case in enumerate(cases, 1):
@@ -665,6 +680,11 @@ def validate_routing_payload(
         elif len(expected) > 1:
             stats["multi_skill"] += 1
 
+        if isinstance(prompt, str) and prompt.strip():
+            previous_id, previous_route = routes.setdefault(prompt.strip(), (case_id, expected))
+            if previous_route != expected:
+                errors.append(f"case {case_id}: conflicting ordered route for same prompt as {previous_id}")
+
         overlap = sorted(set(expected) & set(reject))
         if overlap:
             errors.append(f"case {case_id}: skills cannot be both expected and rejected: {overlap}")
@@ -678,13 +698,54 @@ def validate_routing_payload(
         errors.append(f"skill {name}: missing positive routing coverage")
     for name in sorted(skills - rejected):
         errors.append(f"skill {name}: missing near-miss reject coverage")
+    if workflow_cases is not None:
+        errors.extend(validate_workflow_cases(workflow_cases, ids))
     return errors, stats
+
+
+def validate_workflow_cases(path: Path, ids: set[str]) -> list[str]:
+    """Join the rubric's first column to the routing inventory without executing trials."""
+    try:
+        lines = path.read_text(encoding="utf-8").splitlines()
+    except (OSError, UnicodeError) as exc:
+        return [f"{path}: cannot read workflow cases: {exc}"]
+    errors: list[str] = []
+    seen: set[str] = set()
+    in_table = False
+    for number, line in enumerate(lines, 1):
+        row = line.strip()
+        if not row.startswith("|"):
+            in_table = False
+            continue
+        first = row.split("|", 2)[1].strip()
+        if first == "Routing case ID":
+            in_table = True
+            continue
+        if not in_table or re.fullmatch(r":?-{3,}:?", first):
+            continue
+        match = re.fullmatch(r"`([^`\s]+)`", first)
+        if not match:
+            errors.append(f"{path}:{number}: malformed workflow case ID {first!r}")
+            continue
+        case_id = match.group(1)
+        if case_id in seen:
+            errors.append(f"{path}:{number}: duplicate workflow case ID {case_id}")
+        if case_id not in ids:
+            errors.append(f"{path}:{number}: unknown workflow case ID {case_id}")
+        seen.add(case_id)
+    if not seen:
+        errors.append(f"{path}: no workflow cases found")
+    for case_id in sorted(ids - seen):
+        if case_id.startswith("workflow-"):
+            errors.append(f"{path}: missing workflow case ID {case_id}")
+    return errors
 
 
 def main() -> int:
     default_cases = Path(__file__).resolve().parents[1] / "references" / "routing-cases.json"
     parser = argparse.ArgumentParser()
     parser.add_argument("--cases", type=Path, default=default_cases)
+    parser.add_argument("--workflow-cases", type=Path, help="Markdown rubric paired with --cases")
     parser.add_argument("--max-description-chars", type=int, default=300)
     args = parser.parse_args()
 
@@ -706,12 +767,15 @@ def main() -> int:
 
     try:
         payload = load_unique_json(args.cases.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError, DuplicateJsonKeyError) as exc:
+    except (OSError, UnicodeError, json.JSONDecodeError, DuplicateJsonKeyError) as exc:
         print(f"{args.cases}: cannot load routing cases: {exc}", file=sys.stderr)
         print("routing-cases-failed structural=failed runtime=not-run errors=1", file=sys.stderr)
         return 1
 
-    case_errors, stats = validate_routing_payload(payload, skills)
+    workflow_cases = args.workflow_cases
+    if workflow_cases is None and args.cases.resolve() == default_cases:
+        workflow_cases = default_cases.with_name("workflow-validation-cases.md")
+    case_errors, stats = validate_routing_payload(payload, skills, workflow_cases=workflow_cases)
     errors.extend(case_errors)
 
     errors.extend(validate_readme_inventory(root, skills_by_plugin))

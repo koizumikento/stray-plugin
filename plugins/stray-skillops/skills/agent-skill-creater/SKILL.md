@@ -81,7 +81,7 @@ description: "Use when <specific user intent and owned job>."
 
 1. Read existing repo guidance and the nearest relevant skill examples.
 2. Decide the skill's owned job, trigger, non-goals, handoffs, completion conditions, and evidence before writing. Match completion to the requested result and current scope; distinguish successful completion from routing away or stopping for missing input, authority, or capability.
-3. Create or update `SKILL.md` using the compact template unless the existing local style requires a small variation.
+3. For a new skill, start with the compact template. For a focused revision, update the owning instruction in place and preserve working contracts. Test one change at a time against the same tasks before generalizing a model-specific workaround.
 4. For a side-effectful skill, apply `references/execution-trust-contract.md` and declare its dependencies, credentials, destinations, effects, authorization gates, outputs, failure and cleanup behavior, and untrusted-content boundary.
 5. Move detailed guidance to `references/` instead of expanding the entry point.
 6. For changed packaged skill content, update the containing plugin's version before final validation, using the versioning rules in `references/authoring-guide.md`. Count the change set once, respect explicit version instructions, and do not invent plugin metadata for project-scoped skills.

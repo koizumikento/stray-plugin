@@ -14,7 +14,7 @@ Use this reference after `SKILL.md` has routed the request to skill authoring.
 8. Delete repeated advice. Keep specialized detail in one-hop `references/` with explicit loading conditions; do not require every reference for every task.
 9. Validate that the skill is under `skills/`, not inside `.codex-plugin/`.
 10. Review the containing plugin's version whenever packaged skill content changes, using Plugin Versioning below. Update discovery text only when the skill's practical surface changes.
-11. Add or update routing cases when the trigger or nearest handoff changes.
+11. Add or update routing cases when the trigger or nearest handoff changes. Include any route-changing condition in the prompt. Keep `workflow-` IDs paired with unique rows in the shared evaluation rubric. Check sibling links against the same packaged plugin.
 12. Include the selected skills' required routing fixtures, README inventory entries, version-linked metadata or test expectations, and validation updates in the authorized change, even when they live outside the selected plugin. Keep unrelated files out of scope.
 
 ## Plugin Versioning

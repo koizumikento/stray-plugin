@@ -21,7 +21,9 @@ Work backward from an identified official figure or number to its source data an
    - Cache only needed files under `../../references/download-cache-policy.md`.
 3. Trace the chain from rendered figure to reproduced table, original survey/table, and downloadable data. Record every aggregation, rebasing, deflation, seasonal adjustment, estimate, or author calculation disclosed.
 4. Classify the result as `original data`, `official reproduced data`, `processed estimate`, `commissioned survey`, or `rendered-only`.
-5. If the chain resolves to an e-Stat `statsDataId` and retrieval or reanalysis is requested, pass the identified ID, filters, and transformation notes to `japan-gov-estat-data-analyst` and continue in the same task.
+5. For source-only requests, finish with the trace. If retrieval or reanalysis is requested, continue in the same task once the source is verified. Pass the edition, population, filters, denominator, transformations, and unresolved gaps.
+   - For an e-Stat table, pass its `statsDataId` to `japan-gov-estat-data-analyst`.
+   - For the Digital Agency 行政手続等の棚卸調査, use `japan-gov-administrative-procedures-data-analyst`. Check the survey edition and metric definition before reproducing the figure. Do not substitute a different edition or denominator.
 6. Attempt one official data-page route and one named-survey route after the document links. If neither verifies the source, stop and report the unresolved link.
 
 ## Output

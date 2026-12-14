@@ -216,7 +216,7 @@ print('json-ok')
 PY
 ```
 
-5. Validate skill routing, frontmatter, local references, companion metadata, manifest JSON, and README inventory:
+5. Validate skill routing, frontmatter, local and sibling references, companion metadata, manifest JSON, and README inventory. The default check pairs workflow IDs with the shared rubric and rejects conflicting routes for identical prompts. For a custom inventory, use `--cases PATH` and optionally `--workflow-cases PATH` for its own rubric.
 
 ```bash
 uv run --with pyyaml python plugins/stray-skillops/skills/skill-routing-validator/scripts/validate_routing_cases.py

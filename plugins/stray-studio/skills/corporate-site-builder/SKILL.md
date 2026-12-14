@@ -23,7 +23,7 @@ Start with the company's visitor groups and durable lower pages, not only a dram
 
 ## Minimum Fact Gate
 
-Before implementing public-facing corporate content, confirm that the available inputs are enough to avoid inventing company facts:
+For a localized edit, verify the affected facts and their consumers. Keep unrelated navigation, site structure, and content unchanged. For a new site or broader rewrite, establish the following facts before writing production copy:
 
 - Minimum facts: company or organization name, what it does, primary audience or stakeholder groups, main business/service/brand areas, contact or next-step destination, and whether careers, IR, sustainability, safety/security, policy, or press routes should exist.
 - If minimum facts are missing and cannot be inferred from repository content, ask concise questions before writing production copy.
@@ -69,7 +69,7 @@ Use motion only when it clarifies hierarchy, transitions, comparison, or progres
 
 ## Workflow
 
-1. Frame the requested change using available company facts, business model, maturity, listing status, markets, languages, visitor groups, and source assets. Apply the Minimum Fact Gate; implement supported core routes while identifying omitted, draft, or externally owned sections. Route non-corporate work to its owner.
+1. For a focused edit, limit steps 1–4 and the handoff to affected decisions and dependencies. For broader work, frame the change using available company facts, business model, maturity, listing status, markets, languages, visitor groups, and source assets. Apply the Minimum Fact Gate; implement supported core routes while identifying omitted, draft, or externally owned sections. Route non-corporate work to its owner.
 2. Inspect affected routes, layout/navigation, content, styles, metadata, assets, and repository guidance. Preserve the existing stack and content workflow; for a new site, apply the static Astro defaults and relevant references.
 3. Choose the corporate pattern, sitemap, CTA priorities, navigation, footer, and justified stakeholder/utility routes. Define a style posture and homepage hub with the smallest credible set of identity, mission, business, proof, news, trust, careers, and contact elements. The first viewport must make the company and its direction clear.
 4. Implement the affected pages and reusable modules end to end. Model growing content separately from shared data, define applicable schemas/sort/visibility rules, and separate corporate from brand/product news where needed. Use authoritative supplied external destinations. Optimize shipped assets, preserve source originals separately, and mark empty/draft/unavailable material honestly. Prefer repository-native CSS and components before new motion dependencies.

@@ -71,4 +71,4 @@ Use this reference when general trust/secret handling, rollout, runtime/dependen
 - Four successive, distinct failures with evidence of progress: continue the targeted repairs; do not stop solely at the third attempt.
 - The same failure twice with no new hypothesis or progress: reassess diagnostics before retrying; if no safe next step exists, report the unresolved failure rather than success.
 - Independent review finds an in-scope defect: fix and validate it, then request one focused correction check. Add another pass only for a new material change or unresolved confirmed finding.
-- Subagents unavailable: self-review and run feasible checks, disclose the missing independent review, and preserve any unresolved requirements. If the user required independent review, report completion as blocked on that requirement.
+- Delegation unavailable or disallowed: self-review and run feasible checks, disclose the missing independent review, and preserve any unresolved requirements. If independent review is required, report completion as blocked on that requirement.

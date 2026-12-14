@@ -1,6 +1,6 @@
 {
   "name": "stray-research",
-  "version": "0.2.16",
+  "version": "0.2.17",
   "description": "Repo-local Codex plugin for research, analysis, product direction, and terms checks.",
   "skills": "./skills/",
   "interface": {

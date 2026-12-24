@@ -973,6 +973,48 @@
       "reason": "The reviewer owns the explicit bounded repair loop, followed by the separate read-only readiness gate over the resulting state."
     },
     {
+      "id": "workflow-ui-diff-only",
+      "prompt": "Review this pull request changing the pagination controls for regressions. Leave the code untouched.",
+      "expect": ["reviewer"],
+      "reject": ["fullstack-app-builder", "test-design-strategist"],
+      "reason": "A scoped UI diff requires affected interaction and code checks. No site-wide audit was requested."
+    },
+    {
+      "id": "workflow-ux-static",
+      "prompt": "この陶芸教室の体験予約画面で、初めての人がどちらのボタンを押すか迷いそうな箇所と、改善案を教えて。資料は添付の画像だけです。",
+      "expect": ["reviewer"],
+      "reject": ["marketing-screenshot-creator", "product-designer", "fullstack-app-builder"],
+      "reason": "The screenshot supports a focused usability critique of an existing choice."
+    },
+    {
+      "id": "workflow-ux-audit",
+      "prompt": "Walk through the demo seed catalog from filtering to requesting a sample. Show where a returning gardener has to repeat work. Do not send a request.",
+      "expect": ["reviewer"],
+      "reject": ["test-design-strategist", "fullstack-app-builder"],
+      "reason": "The requested result is observed workflow friction with an explicit submission boundary."
+    },
+    {
+      "id": "workflow-ux-repair",
+      "prompt": "Audit the local music stand inventory demo, fix confirmed issues that slow repeated inspections, and compare the same task before and after.",
+      "expect": ["reviewer"],
+      "reject": ["fullstack-app-builder", "change-readiness-review"],
+      "reason": "A findings-first review with bounded repairs and comparative verification stays with the reviewer."
+    },
+    {
+      "id": "studio-ux-implementation",
+      "prompt": "Implement the approved UX change in this existing timetable app. Restore the selected day on return and add a regression test.",
+      "expect": ["fullstack-app-builder"],
+      "reject": ["reviewer", "product-designer"],
+      "reason": "The required behavior is specified and implementation is the primary deliverable."
+    },
+    {
+      "id": "studio-ux-plan",
+      "prompt": "Prepare a usability test matrix for the trail map with tasks, expected outcomes, and coverage gaps. Do not run the tests.",
+      "expect": ["test-design-strategist"],
+      "reject": ["reviewer", "fullstack-app-builder"],
+      "reason": "The user requests test design without evaluation of the interface."
+    },
+    {
       "id": "studio-review-fix",
       "prompt": "Review these skill changes findings-first, apply only confirmed fixes, then re-review until the bounded stop condition.",
       "expect": ["reviewer"],

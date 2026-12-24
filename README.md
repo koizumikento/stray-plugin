@@ -112,7 +112,7 @@ Notable support files:
 | `corporate-site-builder` | Creating or revising corporate websites with company IA, home and lower pages, business/service sections, news, careers, IR, sustainability, governance, trust links, and responsive implementation. |
 | `landing-page-builder` | Creating or revising landing pages with conversion structure, messaging hierarchy, CTA flow, responsive implementation, and SEO basics. |
 | `test-design-strategist` | Designing risk-based software test strategies, matrices, cases, regression scopes, and release gates without implementing test code. |
-| `reviewer` | Reviewing code, skills, artifacts, docs, UI, validation plans, release/compliance readiness, and plugin skill sets. |
+| `reviewer` | Reviewing code, skills, artifacts, docs, UI, validation plans, release/compliance readiness, and plugin skill sets. Includes focused usability reviews and step-by-step UX audits of existing flows. |
 | `change-readiness-review` | Deciding read-only whether an author's exact local changes are ready to push or an open PR is ready for an initial or repeat human review request. |
 | `security-preflight` | Running security-focused preflights for repositories, diffs, CI/CD workflows, dependencies, secrets, IaC, containers, and release surfaces before shipping. |
 | `artifact-theme-applier` | Applying a coherent visual theme to an existing artifact without changing its core structure. |
@@ -130,7 +130,7 @@ Notable support files:
 
 - `plugins/stray-studio/skills/platform-native-ui-designer/references/`
 - [Shared document lint workflow](plugins/stray-studio/references/document-lint.md) gives writing, Japanese editing, and document-review skills the same small textlint/prh/markdownlint baseline, a Japanese length-warning profile, explicit final-file commands, and an inspected existing-document pilot. The bundled runner is read-only; CI uses the same configs and lockfile.
-- `plugins/stray-studio/skills/reviewer/references/`
+- `plugins/stray-studio/skills/reviewer/references/` includes [UX review](plugins/stray-studio/skills/reviewer/references/ux-review.md) for task friction and [flow audit](plugins/stray-studio/skills/reviewer/references/ux/flow-audit.md) for observed steps, evidence limits, and repeatable comparisons.
 - `plugins/stray-studio/skills/change-readiness-review/references/`
 - `plugins/stray-studio/skills/change-readiness-review/scripts/`
 - `plugins/stray-studio/skills/change-readiness-review/tests/`

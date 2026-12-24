@@ -1,6 +1,6 @@
 {
   "name": "stray-skillops",
-  "version": "0.2.23",
+  "version": "0.2.24",
   "description": "Repo-local Codex plugin for skill authoring, routing validation, evals, and subagent operations.",
   "skills": "./skills/",
   "interface": {

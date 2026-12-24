@@ -1,6 +1,6 @@
 ---
 name: "agent-system-designer"
-description: "Use when designing or redesigning an AI agent system's context, tools, state, harness, loops, and graph control. Includes single-agent systems. Excludes product discovery, settled implementation, topology-only comparisons, and findings-only reviews."
+description: "Use when designing or redesigning AI agent context, tools, state, harness, loops, graphs or human review capacity controls. Includes single agents. Excludes product discovery, settled implementation, topology-only comparisons and findings-only reviews."
 compatibility: "Use supplied requirements, source, SDK contracts, and traces. Browse official documentation for missing or unstable provider facts; disclose unavailable verification. No model service, credentials, or agent execution is required for design."
 ---
 
@@ -37,6 +37,7 @@ Turn required AI behavior into an implementable system design. Allocate responsi
    - Give tools business-meaningful names, inputs, results, and actionable errors. Keep storage indices, bookkeeping, and deterministic derivations in code where possible. Select tools for the current task without hiding capabilities needed to handle a valid correction or change of direction.
    - Use the existing [AI implementation guidance](../fullstack-app-builder/references/ai-feature-implementation.md) for prompt contracts, failure diagnosis, and verification. Check SDK ownership of sessions, tool execution, confirmations, retries, and structured outputs before adding replacement machinery. Use structured output where a machine contract requires it; do not constrain a natural conversation merely to reformat it back into prose.
 5. Define loops, graph transitions, and recovery.
+   - When throughput depends on human review, handoff queues or approval deadlines, use [human capacity](references/human-capacity.md) to size limits and define overload and resume behavior.
    - For each necessary loop, name its purpose, observations, state updates, progress signal, verifier, success/failure exits, cancellation, and the owner of applicable execution limits. Separate tool-action iteration, semantic repair, transport retry, and the development-time improvement loop.
    - Continue supported repairs while making progress within existing authority and limits. Reassess identical failures without new evidence; distinguish missing user information, permission denial, contract errors, transient failure, and an uncertain external effect. Do not invent numeric time/cost/retry ceilings or reopen approval solely because a repair failed.
    - Define node inputs/outputs and transition guards where graph control helps. Identify persistence/replay boundaries and who resumes human input. Use [async workflows](../fullstack-app-builder/references/async-workflows.md) when work must survive interruption or external effects can be duplicated; a graph checkpoint alone does not establish exactly-once side effects.

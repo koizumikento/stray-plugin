@@ -1,12 +1,12 @@
 {
   "name": "stray-research",
-  "version": "0.2.17",
+  "version": "0.2.18",
   "description": "Repo-local Codex plugin for research, analysis, product direction, and terms checks.",
   "skills": "./skills/",
   "interface": {
     "displayName": "Stray Research",
     "shortDescription": "Research and analysis plugin for current, source-backed investigation and decision support.",
-    "longDescription": "A repo-local Codex plugin for source-backed research workflows. It offers concise web answers and domain investigations that scale from focused briefs, including code/model-license fact checks, to multi-track evidence synthesis with source-conflict handling; distills supplied pages safely; investigates existing software features and version differences from shipped artifacts and observed behavior using available tools, with optional REA and explicit evidence limits; expands ideas into distinct concept families with labeled creative hypotheses, compares them on request, and makes evidence-backed product decisions through a separate skill, including human/AI responsibilities and workflow, agent, or combined control selection; designs MCP servers, shared application contracts, safe writes, and read-only or mutation evaluation contracts without executing them; summarizes Japan news; retrieves JMA weather and identified-company gBizINFO data; triages GitHub maintenance read-only; conducts global or Japan-focused public patent research; checks practical API or SaaS terms; and analyzes Japanese horse racing with current-source, confidentiality, prompt-injection, legal-boundary, and responsible-use guardrails.",
+    "longDescription": "A repo-local Codex plugin for source-backed research workflows. It examines hypotheses and changing evidence, explores uses for existing assets and data, and plans product trials, consolidation and migration. It diagnoses operational bottlenecks, calculates unit economics, compares models experimentally and maps upstream API coverage to MCP. It offers concise web answers and domain investigations that scale from focused briefs, including code/model-license fact checks, to multi-track evidence synthesis with source-conflict handling; distills supplied pages safely; investigates existing software features and version differences from shipped artifacts and observed behavior using available tools, with optional REA and explicit evidence limits; expands ideas into distinct concept families with labeled creative hypotheses, compares them on request, and makes evidence-backed product decisions through a separate skill, including human/AI responsibilities and workflow, agent, or combined control selection; designs MCP servers, shared application contracts, safe writes, and read-only or mutation evaluation contracts without executing them; summarizes Japan news; retrieves JMA weather and identified-company gBizINFO data; triages GitHub maintenance read-only; conducts global or Japan-focused public patent research; checks practical API or SaaS terms; and analyzes Japanese horse racing with current-source, confidentiality, prompt-injection, legal-boundary, and responsible-use guardrails.",
     "developerName": "Local Workspace",
     "category": "Developer Tools",
     "defaultPrompt": [
@@ -16,7 +16,10 @@
       "Explain an existing software feature or version difference from supplied packages, binaries, firmware, or observed app/web behavior, with evidence and unresolved gaps.",
       "Use current web signals to expand ideas into distinct concept families, mark creative leaps and unknowns, and leave ranking for an explicit comparison request.",
       "Design a product direction or feature brief using supplied evidence and targeted current research where needed, including AI responsibilities and workflow, agent, or combined control when relevant.",
-      "Plan or review MCP server contracts, safe writes, and read-only or mutation evaluation before implementation.",
+      "Trace a work item across teams, locate the bottleneck and identify what to measure before changing the process.",
+      "Find the price and workload limits for this service to break even under the stated assumptions.",
+      "Compare two models on the same authorized test inputs and report failures, latency and quality.",
+      "Plan or review MCP upstream coverage, server contracts, safe writes, and read-only or mutation evaluation before implementation.",
       "Summarize the latest Japanese news in a fixed brief format using current web sources.",
       "Retrieve Japan Meteorological Agency station, AMeDAS, recent historical, time-series, and forecast weather data with exact timestamps and caveats.",
       "Search and summarize Japanese corporate information from gBizINFO with corporate numbers, endpoint provenance, and missing-data boundaries.",

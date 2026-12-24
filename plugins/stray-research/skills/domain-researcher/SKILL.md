@@ -1,6 +1,6 @@
 ---
 name: "domain-researcher"
-description: "Use when specialized or multi-track technical, licensing, standards, regulatory, market, or academic questions need source-backed investigation and synthesis. Excludes simple web lookups and specialist-owned workflows."
+description: "Use when technical, licensing, standards, regulatory, market or academic research needs evidence synthesis, hypothesis checks, comparison to prior findings or simultaneous constraint analysis. Excludes simple lookups and specialist-owned workflows."
 compatibility: "Use supplied evidence when sufficient. Internet and browsing tools are needed for missing or unstable external facts; report unavailable verification. Subagents are optional for independent tracks."
 ---
 
@@ -23,6 +23,7 @@ Choose depth from the evidence structure and requested result. Words such as "de
 
 ## Do Not Use For
 
+- Diagnosis of operational queues (`workflow-analyst`), offer profitability (`unit-economics`) or a hands-on AI comparison (`model-benchmark`). Keep source-based explanations of methods, published results and individual input costs here.
 - Casual brainstorming that does not require evidence
 - Pure implementation work when the needed knowledge already exists in local code or docs
 - Generic web searches where the user does not need domain-specific synthesis
@@ -35,6 +36,8 @@ Choose depth from the evidence structure and requested result. Words such as "de
 - product direction, feature briefs, PRD outlines, or validation plans that belong in `product-designer`
 - extracting or cleaning one provided page or URL that belongs in `web-content-distiller`
 - Legal, medical, or financial advice framed as professional advice instead of informational research
+
+For a hypothesis, an update to prior research, a theory, simultaneous constraints or a case comparison, select the relevant [investigation method](references/investigation-methods.md). A simple current lookup stays with `web-researcher`.
 
 ## Workflow
 

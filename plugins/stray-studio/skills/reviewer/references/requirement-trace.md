@@ -1,0 +1,7 @@
+# Trace a requirement to its actual outcome
+
+1. Locate the accepted purpose, affected role, supported configuration, required result and governing version. Distinguish a proposal, a later correction and an accepted requirement. If evidence conflicts, identify the decision that changes the verdict.
+2. Pick a representative user path. Trace entry and caller, feature flags, input provenance, eligibility, permission, transformation, persistence, downstream delivery and user-visible readback. Include recovery where material. Check whether production inputs can satisfy the same preconditions as fixtures.
+3. Match evidence to each claim. Keep code presence, reachable behavior, synthetic checks, CI, deployed revision, provider response and observed user outcome separate. A successful job can still produce an empty result. A missing live check alone is not proof of failure.
+4. Locate the earliest broken link and its consequence. For example, a chart tested with populated fixture fields may never receive those fields from its configured adapter. Cite the mapping and caller before reporting a defect. Check plausible alternate paths and unsupported environments.
+5. Report findings by impact with requirement, relevant locations, expected and observed behavior, evidence limit and smallest correction. For an unverified link, name the smallest missing check. If the path is supported, state the exact scope. Do not infer business acceptance or edit status trackers from a technical check.

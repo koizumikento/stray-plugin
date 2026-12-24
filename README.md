@@ -7,7 +7,7 @@ The marketplace bundle is defined in `.agents/plugins/marketplace.json` as `stra
 | Plugin | Root | Purpose |
 |---|---|---|
 | Stray Skill Ops | `plugins/stray-skillops/` | Create, search, validate, evaluate, and operate Codex skills and subagents. |
-| Stray Research | `plugins/stray-research/` | Run current briefs, specialized and multi-track investigations, software reverse engineering, product direction, maintenance triage, global and Japan patent research, API terms checks, and specialist Japanese data workflows. |
+| Stray Research | `plugins/stray-research/` | Run current briefs, specialized and multi-track investigations, software reverse engineering, process analysis, unit economics, model experiments, product direction, maintenance triage, global and Japan patent research, API terms checks, and specialist Japanese data workflows. |
 | Stray Studio | `plugins/stray-studio/` | Build, review, gate change readiness, and produce apps, Slack apps, security preflights, test strategies, corporate sites, landing pages, content, visual artifacts, pixel-art assets, screenshots, and playbooks. |
 | Stray Japan Gov Docs | `plugins/stray-japan-govdocs/` | Work with Japanese government whitepapers, official documents, evidence, KPI, budget, cases, chart data, statistics, the bundled administrative-procedures MCP, open data, citations, and caches. |
 | Stray Robotics | `plugins/stray-robotics/` | Build, debug, test, containerize, and CI-enable ROS 2-first robotics software workflows with hardware safety boundaries. |
@@ -70,12 +70,15 @@ Notable support files:
 | Skill | Use for |
 |---|---|
 | `web-researcher` | Current, source-backed answers or briefs that must start from web research. |
-| `domain-researcher` | Source-backed specialist and multi-track investigation, with evidence synthesis, conflict handling, uncertainty, and bounded code/model-license explanations. |
+| `domain-researcher` | Investigating hypotheses, changes since a baseline, theories, simultaneous constraints and comparative cases with sourced evidence, including bounded code/model-license questions. |
 | `reverse-engineer` | Explaining existing software features and version differences from shipped packages, binaries, firmware, or observed app/web behavior, with evidence and explicit unknowns. |
 | `web-content-distiller` | Turning a provided URL or page into clean, analysis-ready content. |
-| `idea-explorer` | Expanding ideas into distinct concept families with current signals and labeled hypotheses; comparing or ranking only when requested. |
-| `product-designer` | Turning research into product decisions and feature designs, including AI responsibilities, workflow/agent selection, scope boundaries, and validation plans. |
-| `mcp-server-designer` | Designing or reviewing MCP servers, tool shapes, resources, auth, pagination, errors, shared application and safe-write contracts, and read-only or mutation evaluation contracts without executing them. |
+| `idea-explorer` | Revisiting earlier ideas and exploring distinct uses for assets, data, products and observed behaviors with current evidence. Rank only on request. |
+| `product-designer` | Designing products and AI features, including customer discovery, workflow/agent selection, trials, prototype gates, feature consolidation and migration. |
+| `workflow-analyst` | Tracing operations across roles and systems to diagnose queues, workload and rework and choose an improvement trial. |
+| `unit-economics` | Estimating feasible prices, volumes, workload limits and recovery periods under explicit assumptions. |
+| `model-benchmark` | Planning or running controlled, matched AI comparisons with failure analysis and reproducibility evidence. |
+| `mcp-server-designer` | Designing or reviewing MCP servers, upstream capability coverage, tool shapes, resources, auth, pagination, errors, shared application and safe-write contracts, and read-only or mutation evaluation contracts without executing them. |
 | `japan-news-brief` | Producing a fixed-format Japanese news roundup from current sources. |
 | `japan-weather-data-researcher` | Retrieving timestamped JMA station, AMeDAS, recent-history, time-series, and forecast data. |
 | `japan-company-info-researcher` | Looking up identified Japanese companies and corporate activity data through gBizINFO. |
@@ -103,7 +106,7 @@ Notable support files:
 
 | Skill | Use for |
 |---|---|
-| `agent-system-designer` | Designing single-agent or combined AI systems across prompts, context, tools, authoritative state, harness, loops, graphs, recovery, and outcome verification; design only unless implementation is requested. |
+| `agent-system-designer` | Designing single-agent or combined AI systems across prompts, context, tools, authoritative state, harness, loops, graphs, human review capacity, recovery, and outcome verification; design only unless implementation is requested. |
 | `fullstack-app-builder` | Building, modifying, or debugging shipped app flows across UI, API, auth, data, supporting IaC, and bounded AI workflow/agent behavior with outcome verification. |
 | `iac-builder` | Planning, implementing, or repairing repository-managed IaC, including Kubernetes manifests, Helm charts, and Kustomize overlays, with applicable identity, DB, network, storage, runtime, operations, recovery, lifecycle, and cost controls; live operations require matching authorization. |
 | `cloudflare-cf-cli` | Choosing between Cloudflare's `cf` and Wrangler CLIs, then discovering and running the requested `cf` command with the right target and effect checks. |
@@ -112,12 +115,12 @@ Notable support files:
 | `corporate-site-builder` | Creating or revising corporate websites with company IA, home and lower pages, business/service sections, news, careers, IR, sustainability, governance, trust links, and responsive implementation. |
 | `landing-page-builder` | Creating or revising landing pages with conversion structure, messaging hierarchy, CTA flow, responsive implementation, and SEO basics. |
 | `test-design-strategist` | Designing risk-based software test strategies, matrices, cases, regression scopes, and release gates without implementing test code. |
-| `reviewer` | Reviewing code, skills, artifacts, docs, UI, validation plans, release/compliance readiness, and plugin skill sets. Includes focused usability reviews and step-by-step UX audits of existing flows. |
+| `reviewer` | Reviewing code, skills, artifacts, docs, UI, validation plans, release/compliance readiness, and plugin skill sets. Includes requirement-to-outcome tracing, focused usability reviews and step-by-step UX audits of existing flows. |
 | `change-readiness-review` | Deciding read-only whether an author's exact local changes are ready to push or an open PR is ready for an initial or repeat human review request. |
 | `security-preflight` | Running security-focused preflights for repositories, diffs, CI/CD workflows, dependencies, secrets, IaC, containers, and release surfaces before shipping. |
 | `artifact-theme-applier` | Applying a coherent visual theme to an existing artifact without changing its core structure. |
-| `brand-designer` | Defining or refining brand identity, visual principles, tone guidance, and mini style guides. |
-| `article-writer` | Drafting or revising publishable articles, blog posts, newsletters, or editorial pieces. |
+| `brand-designer` | Naming products, screening for possible confusion and defining brand identity, visual principles, tone and style guides. |
+| `article-writer` | Drafting or revising publishable articles, including evidence-based experiment narratives, blog posts and newsletters. |
 | `japanese-ai-style-editor` | Diagnosing or revising AI-like Japanese in an existing draft while preserving meaning and register. |
 | `proposal-writer` | Drafting decision-oriented proposals, plans, internal requests, business cases, or approval memos. |
 | `ops-playbook-writer` | Turning operational knowledge into SOPs, runbooks, playbooks, checklists, or handoff guides. |

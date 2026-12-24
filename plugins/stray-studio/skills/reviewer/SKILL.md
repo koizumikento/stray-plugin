@@ -1,6 +1,6 @@
 ---
 name: "reviewer"
-description: "Use when reviewing existing artifacts for findings, including usability critiques and UX audits of task flows. Fix only on explicit request. Use dedicated skills for security-only reviews or push/PR review-request readiness."
+description: "Use when reviewing existing artifacts for findings, including tracing requirements to real outcomes, usability critiques and UX audits. Fix only on explicit request. Use dedicated skills for security-only reviews or push/PR review-request readiness."
 ---
 
 # Reviewer
@@ -28,6 +28,7 @@ Run a focused review of the user's target artifact. Default to review-only. Ente
    - if the scope is too large to review reliably, narrow it explicitly and state what is excluded
 2. Select the smallest relevant reference set:
    - added or expanded CI execution, triggers, matrices, or required checks, including indirect expansion through scripts, test discovery, or config: [CI placement](../../references/ci-placement.md); assess purpose, placement/frequency, and blocking semantics within the selected review mode
+   - For a requirement, original promise or user outcome whose implementation is in question, use [requirement trace](references/requirement-trace.md). For a requested future design use `product-designer`. For delays across business roles and systems use `workflow-analyst`.
    - code changes: `references/code-review.md`, then relevant aspect packs
    - new or moved source files, scripts, or repository-managed configuration: [source layout](../../references/source-layout.md); check framework/tool requirements, responsibility-based placement from the outset, and the reason for classification prefixes. Separate an applicable policy violation or concrete maintenance risk from optional cleanup; preserve review-only mode.
    - changed meaningful constants, settings, defaults, overrides, or secret delivery: [constants and configuration](../../references/constants-and-configuration.md); inspect ownership, duplicated sources/fallbacks, validation, visibility, and change timing. Require concrete impact or an applicable policy violation; do not flag every inline literal or require speculative configurability. Preserve the selected review mode.

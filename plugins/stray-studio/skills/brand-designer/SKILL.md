@@ -1,6 +1,6 @@
 ---
 name: "brand-designer"
-description: "Use when defining or refining a brand identity brief or mini style guide with visual and verbal rules. Excludes one-off artifact theming and final asset production."
+description: "Use when naming a product, screening naming candidates for obvious collisions, or defining a brand identity brief or mini style guide. Excludes legal clearance, one-off theming and final asset production."
 ---
 
 # Brand Designer
@@ -9,6 +9,7 @@ Create or refine a coherent brand identity that can guide downstream design and 
 
 Use this skill when the user wants to:
 
+- develop product names or screen candidate names for confusion risks
 - define or sharpen a brand direction
 - create a brand brief, identity concept, or mini style guide
 - compare a few brand territories and choose one
@@ -25,6 +26,7 @@ Use this skill when the user wants to:
 ## Workflow
 
 1. Frame the brand problem.
+   - For naming or preliminary collision checks, use [product naming](references/naming.md). A naming-only task ends with the requested options or screening results. Skip visual systems and style-guide deliverables unless requested. Use current sources for live claims and label unavailable checks.
    - Identify what is being branded, for whom, and what decision needs to be made.
    - Clarify whether the user needs a new brand direction, a refinement of an existing identity, or a comparison of options.
    - Stop if the request is really about artifact theming, product strategy, or copywriting rather than brand identity.
@@ -57,6 +59,8 @@ Use this skill when the user wants to:
    - Stop if the task has expanded into campaign strategy, full asset production, or broad business positioning work beyond brand design.
 
 ## Output Expectations
+
+For naming alone, return the requested names, reasoning and check limits. For identity work include the relevant items below.
 
 - A recommended brand direction or a ranked set of options
 - The target audience and the core signal the brand should communicate

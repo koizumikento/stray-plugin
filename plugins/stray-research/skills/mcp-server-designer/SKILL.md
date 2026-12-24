@@ -1,6 +1,6 @@
 ---
 name: "mcp-server-designer"
-description: "Use when designing or reviewing MCP tools, resources, prompts, transport, auth, pagination, errors, or client contracts. Excludes generic API design and implementation of a settled contract."
+description: "Use when designing or reviewing MCP tools, upstream capability coverage, resources, prompts, transport, auth, pagination, errors or client contracts. Excludes generic API design and implementation of a settled contract."
 ---
 
 # MCP Server Designer
@@ -23,6 +23,8 @@ Use this skill when the user is:
 - broad research into a service domain without an MCP server decision to make
 
 ## Reference Loading
+
+For an upstream API or cross-interface coverage decision, use [capability mapping](references/upstream-capability-mapping.md). Keep contract design here and code findings with `reviewer`.
 
 Load `references/application-contracts.md` when MCP shares application state with browser tools/API/CLI, exposes writes, or needs publication/discovery acceptance criteria.
 

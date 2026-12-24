@@ -1,0 +1,7 @@
+# Upstream coverage and interface consistency
+
+1. Pin the provider, source contract version, target clients, credentials by scope only, deployment and supported user jobs. Inspect official specifications and available schemas, registrations and callers. Treat runtime availability as unknown without supplied evidence.
+2. Build one row per task and material variant. Compare the upstream operation with MCP tools or resources and relevant CLI, SDK or application paths. Record required input, defaults, filters, permission, result fields, pagination, error and evidence location. Mark absent surfaces as inapplicable.
+3. Classify each path as equivalent for this job, partial, intentionally omitted with rationale, missing or unverified. Separate documented, declared, reachable and observed behavior. Check renamed fields, units, nulls, date boundaries, cursor termination, result caps, data freshness and redaction. Do not require endpoint parity.
+4. Trace one representative request through each path. For example, a cursor in the SDK with no continuation in the tool means large results may be incomplete even when the first page matches. For writes check actor scope, validation, idempotency and retry outcomes without invoking them.
+5. Prioritize gaps by lost user outcome. Specify the smallest contract change or deliberate exclusion and a fixture with observable assertions for each material discrepancy. Deliver a mapping and evaluation criteria only. Route findings on implemented code to `reviewer`. Do not call servers or run the evaluation.

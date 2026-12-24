@@ -1,6 +1,6 @@
 ---
 name: "article-writer"
-description: "Use when drafting or substantially revising a publishable article, blog post, or newsletter from a brief or sources. Excludes research-only briefs and proofreading-only edits."
+description: "Use when drafting or substantially revising a publishable article, blog post or newsletter from a brief, research or experiment results. Excludes research-only briefs and proofreading-only edits."
 ---
 
 # Article Writer
@@ -31,6 +31,7 @@ Use this skill when the user wants to:
    - If the gap is minor, make the smallest reasonable assumptions and state them.
 
 2. Stabilize the source material.
+   - For an article about experiments or a research process, use [experiment storytelling](references/experiment-story.md) to connect claims to the actual trials.
    - Use the user's draft, notes, and sources to establish the facts. Keep internal deliberations, private identifiers, and verification notes out of the published copy unless explicitly intended for that audience.
    - Decide before drafting whether supplied links, citations, and notes should appear inline, in end notes, in a source list, or serve only as verification material. Follow the publication format.
    - Preserve source attribution needed to support the article; do not silently remove links or citations whose removal would make a claim look unsupported.

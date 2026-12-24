@@ -1712,6 +1712,175 @@
       "expect": ["web-researcher"],
       "reject": ["keiba-yosou-agent", "japan-news-brief"],
       "reason": "A single confirmed result is a factual lookup."
+    },
+    {
+      "id": "workflow-archive-new-options",
+      "prompt": "以前の案を見送った事情と最近の公開事例を照合し、余っている投影機と上映履歴から新しい企画を広げて。",
+      "expect": ["idea-explorer"],
+      "reject": ["product-designer", "domain-researcher"],
+      "reason": "The goal is renewed exploration from an archive and available assets."
+    },
+    {
+      "id": "research-recall-only",
+      "prompt": "このメモから、冬に見送った催しの名前を抜き出して。新しい案も検索も不要。",
+      "expect": [],
+      "reject": ["idea-explorer", "context-compression"],
+      "reason": "Simple extraction has no exploration or continuation job.",
+      "no_skill": true
+    },
+    {
+      "id": "research-reinvent",
+      "prompt": "地域の道具貸出所の観察記録と最近の事例を使い、昔の貸出台帳を少人数向けに作り直す発想を広げたい。",
+      "expect": ["idea-explorer"],
+      "reject": ["product-designer", "workflow-analyst"],
+      "reason": "The user requests divergent concepts from observed behavior."
+    },
+    {
+      "id": "workflow-baseline-explanations",
+      "prompt": "この資料で、乾燥時間が短くなった理由を前回の報告から再検討して。別の説明を見分ける方法も知りたい。",
+      "expect": ["domain-researcher"],
+      "reject": ["reviewer", "model-benchmark"],
+      "reason": "The claim depends on comparing evidence and rival explanations."
+    },
+    {
+      "id": "workflow-shared-configuration",
+      "prompt": "Can this portable lamp run at the required brightness for the whole inspection? Use the supplied engineering tables for the two operating modes.",
+      "expect": ["domain-researcher"],
+      "reject": ["product-designer", "web-researcher"],
+      "reason": "Coupled constraints require technical interpretation."
+    },
+    {
+      "id": "research-theory-cases",
+      "prompt": "Compare how two theories of museum attendance explain these contrasting case studies. Which observations would distinguish the mechanisms?",
+      "expect": ["domain-researcher"],
+      "reject": ["idea-explorer", "article-writer"],
+      "reason": "The task seeks a bounded theoretical synthesis."
+    },
+    {
+      "id": "workflow-operations-queue",
+      "prompt": "この修理受付の記録から工程をまたぐ滞りと手戻りを分析し、何を測れば原因が分かるか示して。",
+      "expect": ["workflow-analyst"],
+      "reject": ["reviewer", "agent-system-designer", "ops-playbook-writer", "unit-economics"],
+      "reason": "Operational diagnosis covers people, waiting and rework."
+    },
+    {
+      "id": "studio-known-procedure",
+      "prompt": "Turn the approved repair desk checklist into a shift handoff runbook. The process is fixed.",
+      "expect": ["ops-playbook-writer"],
+      "reject": ["workflow-analyst"],
+      "reason": "The procedure is known and only documentation is requested."
+    },
+    {
+      "id": "workflow-offer-capacity",
+      "prompt": "月ごとの余剰目標と作業時間の両方を守れる契約数の範囲を計算して。",
+      "expect": ["unit-economics"],
+      "reject": ["domain-researcher", "workflow-analyst", "proposal-writer", "product-designer"],
+      "reason": "The requested decision is a financially viable operating interval."
+    },
+    {
+      "id": "research-offer-loss",
+      "prompt": "Estimate the price floor and whether any sales volume can recover equipment cost when variable cost exceeds receipts for every order.",
+      "expect": ["unit-economics"],
+      "reject": ["domain-researcher", "proposal-writer"],
+      "reason": "Nonpositive contribution requires explicit feasibility checks."
+    },
+    {
+      "id": "research-price-lookup",
+      "prompt": "Look up the current listed fee for a single visitor ticket to this observatory.",
+      "expect": ["web-researcher"],
+      "reject": ["unit-economics"],
+      "reason": "One published price needs no business model."
+    },
+    {
+      "id": "workflow-paired-ocr",
+      "prompt": "保存済みの評価票と許可済みのローカル実行環境で、二つの文字認識モデルを同じ入力で比較して。外部通信は不可。",
+      "expect": ["model-benchmark"],
+      "reject": ["domain-researcher", "ai-eval-ci", "skill-routing-validator"],
+      "reason": "A bounded empirical trial needs paired evidence."
+    },
+    {
+      "id": "research-model-literature",
+      "prompt": "Reconcile the incompatible normalization methods in these published OCR results. Use the papers alone.",
+      "expect": ["domain-researcher"],
+      "reject": ["model-benchmark"],
+      "reason": "Published evidence alone requires no experiment."
+    },
+    {
+      "id": "skillops-ocr-gate",
+      "prompt": "Wire the existing recognition accuracy evaluator into CI as a release gate with an allowed regression threshold.",
+      "expect": ["ai-eval-ci"],
+      "reject": ["model-benchmark"],
+      "reason": "The deliverable is recurring enforcement."
+    },
+    {
+      "id": "workflow-trial-participants",
+      "prompt": "Design a customer discovery plan and a minimal bench trial for a new refrigerated parcel locker. No interviews or purchases yet.",
+      "expect": ["product-designer"],
+      "reject": ["workflow-analyst", "domain-researcher", "idea-explorer"],
+      "reason": "The requested outcome is a product validation decision."
+    },
+    {
+      "id": "workflow-merge-preservation",
+      "prompt": "Plan consolidation of two label editors and define acceptance criteria for switching without losing editability.",
+      "expect": ["product-designer"],
+      "reject": ["reviewer", "fullstack-app-builder"],
+      "reason": "Consolidation and migration decisions precede implementation."
+    },
+    {
+      "id": "workflow-interface-coverage",
+      "prompt": "Design an MCP coverage map for the archive API, CLI and tools. Specify tests without executing them.",
+      "expect": ["mcp-server-designer"],
+      "reject": ["reviewer", "domain-researcher"],
+      "reason": "The deliverable is an MCP contract and its evaluation criteria."
+    },
+    {
+      "id": "workflow-approval-throughput",
+      "prompt": "Design dispatch and recovery controls for an existing agent pool when specialist sign-off limits throughput.",
+      "expect": ["agent-system-designer"],
+      "reject": ["workflow-analyst", "product-designer", "multi-agent-patterns"],
+      "reason": "The technical control policy is the requested change."
+    },
+    {
+      "id": "workflow-trace-adapter",
+      "prompt": "この実装で会員が確定した予約時刻を確認できるか、要件から実際の表示まで追って問題点を報告して。修正は不要。",
+      "expect": ["reviewer"],
+      "reject": ["product-designer", "workflow-analyst", "fullstack-app-builder"],
+      "reason": "Review the delivered path against the stated result."
+    },
+    {
+      "id": "studio-name-screen",
+      "prompt": "Suggest spoken names for a kite festival and screen for confusingly similar public event names in the requested region. No registration.",
+      "expect": ["brand-designer"],
+      "reject": ["domain-researcher", "article-writer"],
+      "reason": "The deliverable is naming and preliminary collision evidence."
+    },
+    {
+      "id": "studio-experiment-article",
+      "prompt": "この実験記録から、初回の失敗と再試験を一般読者に説明する記事を書いて。実験の追加は不要。",
+      "expect": ["article-writer"],
+      "reject": ["model-benchmark", "domain-researcher"],
+      "reason": "The goal is a publishable account of existing evidence."
+    },
+    {
+      "id": "mixed-process-price",
+      "prompt": "First diagnose handling time and repeat visits from the supplied kiln logs. Then use the measured labor to solve for the break-even fee per firing.",
+      "expect": ["workflow-analyst", "unit-economics"],
+      "reject": ["ops-playbook-writer", "product-designer"],
+      "reason": "Diagnose work first and pass measured labor into pricing."
+    },
+    {
+      "id": "studio-mcp-implementation-finding",
+      "prompt": "Review the attached patch against the accepted MCP contract. Report code locations where cursor forwarding regressed. Do not change the contract or implementation.",
+      "expect": ["reviewer"],
+      "reject": ["mcp-server-designer", "fullstack-app-builder"],
+      "reason": "The contract is settled and the requested evidence is a defect in an existing implementation."
+    },
+    {
+      "id": "research-existing-name-only",
+      "prompt": "この博物館の公式サイトに載っている英語の正式名称だけを確認して。",
+      "expect": ["web-researcher"],
+      "reject": ["brand-designer"],
+      "reason": "Verifying an existing name is a single factual lookup without naming or screening."
     }
   ]
 }

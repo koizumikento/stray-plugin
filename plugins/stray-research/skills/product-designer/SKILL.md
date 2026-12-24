@@ -1,6 +1,6 @@
 ---
 name: "product-designer"
-description: "Use when turning research into product or feature design decisions, including AI behavior and workflow/agent selection. Excludes idea exploration, settled implementation, and multi-agent topology-only design."
+description: "Use when making product or feature decisions about customers, validation trials, consolidation, migration, AI behavior or workflow/agent selection. Excludes open ideation, settled implementation and topology-only design."
 compatibility: "Use supplied research and repository evidence when sufficient. Internet and browsing tools are required to verify missing or unstable external facts; disclose unavailable verification."
 ---
 
@@ -31,6 +31,9 @@ Use this skill when the user wants to:
 
 1. Frame the product decision before searching.
    - Identify the product, feature, or workflow under design.
+   - For target participants, behavioral questions, trial criteria or hardware feasibility prototypes, use [customer and trial design](references/validation.md). Source-only investigation stays with `domain-researcher`.
+   - For overlapping features, switching or import decisions, use [consolidation and migration](references/consolidation-and-migration.md). Route findings-only requests to `reviewer`.
+   - Reuse existing workflow measurements and economic limits. When requested, use `workflow-analyst` for current operational constraints and `unit-economics` for pricing and capacity calculations.
    - Identify the target user, problem, and the decision that must be made.
    - Identify what this design task must settle and reuse existing scope, constraints, and acceptance conditions. Keep design completion separate from later implementation verification and business outcomes.
    - Stop if the request is only asking for research or only asking for visual critique.

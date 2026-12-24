@@ -1,6 +1,6 @@
 ---
 name: "idea-explorer"
-description: "Use when exploring or widening ideas with current web signals, or comparing candidates before product selection. Default to divergent exploration; rank only when requested. Excludes committed product scope."
+description: "Use when widening, revisiting or comparing ideas using current signals, past proposals, available assets or data. Rank only on request. Excludes simple recall, committed scope and validation plans."
 compatibility: "Current-source exploration requires internet access and a browsing-capable Codex environment."
 ---
 
@@ -17,7 +17,7 @@ Use this skill when the user wants to:
 
 ## Do Not Use For
 
-- generic brainstorming where current web evidence is unnecessary
+- simple recall of earlier decisions or generic brainstorming where current evidence is unnecessary
 - deep domain analysis that belongs in `domain-researcher`
 - concrete product direction, prioritization, or scope decisions that belong in `product-designer`
 - selecting one direction as the committed answer, writing acceptance criteria, or defining a validation plan; hand those decisions to `product-designer`
@@ -30,6 +30,7 @@ Use this skill when the user wants to:
    - Identify the idea category, audience, and purpose. Use exploration for new ideas or expansion; use comparison only for an explicit request to compare, recommend, shortlist, or rank. If both are requested, complete expansion before evaluating.
    - Separate user-required constraints, verified capabilities, and working assumptions. Do not make a prominent device feature the required central experience or turn an added data source into a requirement for every idea.
    - For a broad request, reframe the target in several ways before searching: a practical job, a sensory or emotional experience, and a social or creative activity, for example. Keep the user's hard constraints intact.
+   - For prior proposals, owned assets, datasets, established products or observed workarounds, use the matching [starting points](references/starting-points.md). Keep local constraints and past decisions separate from current public evidence.
    - Check existing proposals when available. Treat prior recommendations as context, not as a constraint on new directions.
    - Route committed selection, scope, acceptance criteria, or validation plans to `product-designer`; route specialized or multi-track investigation to `domain-researcher` and finished artifacts to their owners.
 

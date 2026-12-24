@@ -30,6 +30,13 @@ On 2026-09-05, the [OpenAI skill guidance](https://learn.chatgpt.com/docs/build-
 - The 2026-10-11 `idea-explorer` update separates exploration from requested comparison, distinguishes hard constraints from assumptions, generates concept families before evaluation, and retains creative hypotheses with explicit unknowns. It applies to the entry point, signal-lens reference, and routing fixtures; structural validation does not establish an improvement in generated ideas.
 - The 2026-10-11 `reverse-engineer` addition owns investigation of shipped artifacts and observed software behavior. Its target-analysis reference selects available inspection methods without installing engines, and its synthetic cases separate static conclusions, recorded observations, and unresolved coverage. Ordinary source analysis and implementation retain their existing owners; no REA code, server, or automatic setup is bundled.
 
+## Reviewer UX workflow (2026-12-24)
+
+The existing reviewer uses independently written instructions. No external skill, runtime, script, or fixture is bundled or required.
+
+- [Impeccable 4.13.20](https://github.com/pbakaus/impeccable/tree/3c761b60f7ef4c27c8254692b7138b63ff9a90df/skill/reference) (Apache-2.0) informed the prioritization, simplification, and action wording checks in `ux-review.md` through its critique, distill, clarify, and operate guidance.
+- [OpenAI Product Design audit](https://github.com/openai/plugins/tree/e9ae26d8afef9899c8e7cf6b3d50b1755d337cf3/plugins/product-design/skills/audit) (plugin manifest marked Proprietary, conceptual reference only) informed the association of UX findings with observed steps, screen evidence, and gaps in `ux/flow-audit.md`.
+
 ## Reuse Rules
 
 1. Keep external URLs and revisions fixed in durable research or implementation notes.

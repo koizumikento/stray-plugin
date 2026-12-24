@@ -1,6 +1,6 @@
 # UI Review
 
-Use this reference when reviewing screens, frontend flows, visual interaction, accessibility, responsive behavior, or user-facing product surfaces.
+Use for the controls, states, and transitions affected by a UI change. Follow the [review workflow](../SKILL.md#workflow) for task-level usability questions and journey audits.
 
 ## Review Focus
 
@@ -11,7 +11,7 @@ Use this reference when reviewing screens, frontend flows, visual interaction, a
 2. Check usability and correctness:
    - information hierarchy supports the task
    - controls match their expected behavior
-   - state transitions are predictable
+   - state transitions are predictable and preserve the user’s place, input, and next action where appropriate
    - destructive or irreversible actions are guarded
    - form validation is clear and server-backed when needed
 3. Check accessibility:

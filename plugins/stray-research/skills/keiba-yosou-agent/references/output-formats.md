@@ -13,6 +13,12 @@ Use these templates as starting points. Trim sections that do not fit the user's
 - Weather/going:
 - Confidence:
 
+## Full Field Review
+- Assessed / active, withdrawals and missing evidence
+- Distance-specific G1 record, winning-time deficits, position gains and closing ranks
+- Independent ratings and alternate scenario
+- Win ranks versus ordered trifecta ranks, timestamps and coverage
+
 ## Contender Tiers
 | Tier | No. | Horse | Win range | Place range | Positives | Concerns |
 |---|---:|---|---:|---:|---|---|
@@ -53,6 +59,7 @@ Use only when the user asks for buying structure.
 - 見送り condition:
 
 ## Risk Notes
+- Chance of missing all lines and shared runners:
 - High variance:
 - トリガミ risk:
 - Odds freshness:
@@ -65,7 +72,13 @@ Keep wording non-guaranteed. Prefer "candidate" and "condition" over "recommenda
 
 ```markdown
 ## Late Update
-- Updated at:
+- Current cutoff and active field size:
+- Independently assessed runners and missing observations:
+- Strongest excluded runner and evidence against the new top choice:
+- Market conflicts and any factual corrections:
+- Fresh conclusion, coverage, loss risk and unchanged budget:
+
+## Comparison after fixing the new conclusion
 - Changed fields:
 - Odds movement:
 - Scratches/jockey changes:
@@ -134,7 +147,8 @@ Keep wording non-guaranteed. Prefer "candidate" and "condition" over "recommenda
 - トリガミ or combination issue:
 
 ## Minimal Fix
-- Smallest ticket change that would have caught the result:
+- Did the pre-race process flag the eventual surprise? Check the frozen evidence first.
+- Hypothetical smallest ticket change, labelled as hindsight:
 - Whether that change was justified before the race:
 - What should change next time:
 

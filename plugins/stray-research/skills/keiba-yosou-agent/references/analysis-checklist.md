@@ -28,7 +28,7 @@ Create or infer a compact table with:
 
 ## Horse Evaluation
 
-Check each contender across:
+Apply the same checks to every active runner in number order. Follow [the two independent input passes](field-review.md). Mark missing evidence per horse and keep it separate from negative observations.
 
 - Recent performance: finish, margin, time, final sectional, passing order, class level
 - Race fit: surface, distance, course, direction, pace shape, field size
@@ -37,7 +37,7 @@ Check each contender across:
 - Weight: carried weight change and handicap context
 - Jockey/trainer: switch, course tendency, stable form, but avoid overclaiming
 - Pedigree: surface, distance, and going tendencies; keep this secondary unless strongly relevant
-- Market: odds, popularity, movement, and mismatch with the evidence
+- In the subsequent market pass, check odds, popularity, movement, ordered trifecta discrepancies and gaps in market coverage.
 
 ## Pace and Scenario Audit
 

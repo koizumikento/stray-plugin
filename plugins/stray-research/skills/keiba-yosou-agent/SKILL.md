@@ -19,6 +19,7 @@ Analyze Japanese horse racing races with a cautious, evidence-first posture. Pro
 
 - Read `references/source-guide.md` when collecting or evaluating race data sources.
 - Read `references/analysis-checklist.md` before producing contender rankings or probability ranges.
+- For every prediction and reassessment, apply `references/field-review.md` in order. Use `scripts/field_review.py` for structured inputs.
 - Read `references/betting-structure-guide.md` when the user asks for 買い目, 券種, ボックス, ながし, フォーメーション, WIN5, or stake structure.
 - Read `references/output-formats.md` when the user wants a complete prediction, late update, NAR race, or post-race review.
 
@@ -31,14 +32,19 @@ Analyze Japanese horse racing races with a cautious, evidence-first posture. Pro
    - Prefer official pages, JRA-VAN/JV-Data when available to the user, NAR official downloads, or user-provided CSV/PDF/images.
    - Do not automate collection from sources with unclear or restrictive terms.
    - When age eligibility, wager availability, payout/deduction rates, sales rules, odds timing, cancellations, or another rule affects the answer, verify it against the current JRA/NAR official source during the task and record the checked date. Do not reuse a remembered or embedded rate table as current fact.
-3. Normalize the field.
+3. Start from the full current field on every pass.
+   - Carry forward verified facts, the user's objective, permitted wager types, remaining budget and deadlines. Keep old marks, shortlists, stakes, narratives and suggested anchors out of scoring. Never require an earlier pick to justify replacing it.
+   - If prior advice is visible in the conversation, say so when relevant. Use a separate input containing pre-race facts only. Never claim the review was blind if you saw prior picks.
    - Build a runner table with horse number, frame, jockey, trainer, carried weight, body weight, odds, recent form, scratches, and missing fields.
    - Mark stale or unavailable data explicitly.
-4. Analyze contenders.
+4. Recompute the assessment for every active runner.
+   - Compare distance-specific G1 performance, seconds behind the winner, last-turn gains and final 600 m ranks. Record denominators and missing values. Review physical observations across the whole field before reading tips.
+   - Fix the new evidence table, provisional ratings, scenarios and uncertainties before opening the market comparison. Use the same criteria for every runner.
    - Evaluate race conditions, recent performance (default: the last 3-5 starts, weighted toward runs under comparable surface, distance, and class), pace, surface/distance fit, draw, weight, jockey/trainer changes, condition, and late-breaking updates.
    - Separate observed facts from inference.
    - Identify the main race script and at least one credible alternative script, especially lone-speed, inside-trip, pace-collapse, or rain/track-bias outcomes.
-5. Separate subjective probability, market comparison, and break-even probability.
+5. Compare the independent assessment with the market.
+   - Inspect current win ranks and ordered trifecta popularity across the available book. Check excluded runners as carefully as provisional leaders. Report missing coverage, conflicts and reasons for any revisions. Keep unvalidated variables out of probability adjustments.
    - For 単勝, `1 / odds` is the break-even win probability at that payout multiplier; normalized inverse odds are only a relative market comparison.
    - Use cautious probability ranges or tiers; avoid false precision.
 6. Check value and uncertainty.
@@ -47,10 +53,12 @@ Analyze Japanese horse racing races with a cautious, evidence-first posture. Pro
 7. Discuss tickets only when requested.
    - Match the wager type to the prediction hypothesis.
    - Count combinations before suggesting any box, wheel, multi, formation, trifecta, or WIN5 structure.
+   - Build the new selection from scratch. Compare to the previous one only after fixing this selection. Never treat reassessment as an instruction to buy again.
    - Run a coverage sanity check: list the plausible result shape that would make the ticket miss, and decide whether to cover it, accept it, or reduce the ticket.
    - Flag high variance, stale odds, and トリガミ risk.
 8. Output with source hygiene.
    - Include source names, timestamps, confidence level, data gaps, recheck timing, and a concise responsible-use note.
+   - Include the estimated chance of all tickets missing when supported. Explain unassessed runners and the strongest exclusion. For reviews, keep outcomes separate from the frozen forecasts.
 
 ## Output
 

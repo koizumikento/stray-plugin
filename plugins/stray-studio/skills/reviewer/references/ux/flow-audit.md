@@ -18,7 +18,7 @@ Use alongside [UX review](../ux-review.md) for an existing journey. Keep the [re
 
 ## 3. Compare effort when relevant
 
-Define units before counting. A button activation by mouse or keyboard counts once. Count each field entry separately from activations, and track view changes and waits separately. State any different convention. Record required choices and context switches with examples. Separate exploratory detours from repeatable work. Never translate these counts into unmeasured cognitive load or time saved.
+Define units before counting. A button activation by mouse or keyboard counts once. Count each field entry separately from activations, and track view changes and waits separately. State any different convention. Record required choices and context switches with examples. Separate intentional comparisons from forced rework. If the purpose of a repeated step is unclear, report the action and leave intent open. Never translate these counts into unmeasured cognitive load, enjoyment, or time saved.
 
 Compare the same task, start data, device, input method, role, and end condition. Identify mismatches. Use timings only with measured start and end events. Label projected savings and state assumptions. For repeated tasks, separate one-time setup from per-item work. Without comparable runs, describe the hypothesis and the missing check.
 

@@ -52,6 +52,7 @@ Turn a defined feature or flow for Apple platforms into an implementation-ready 
 5. Translate the reported guidance into explicit interface decisions.
    - Define the information hierarchy, screen or scene map, navigation model, task flow, and important transitions.
    - Specify layout behavior, system or custom component roles, input behavior, feedback, and relevant platform integrations.
+   - When choosing how people complete a task, explore alternatives, or experience feedback, apply [task completion and exploration](../../references/interaction-design.md) as product design judgment. Include the relevant interaction and acceptance check in the specification. Keep platform claims grounded in the supplied notes.
    - Cover loading, empty, success, validation, error, unavailable, permission, offline, interruption, and recovery states when they can occur.
    - Address accessibility, localization, content clarity, and alternate input paths as design requirements rather than optional polish.
    - Separate `Guidance reported in user-supplied notes`, `Design recommendation`, and `User or repository constraint`. Resolve multi-platform differences explicitly instead of generalizing from one platform.

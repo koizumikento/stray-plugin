@@ -24,6 +24,7 @@ Own the requested web, mobile, or desktop app flow through implementation, valid
 |---|---|
 | Before adding or expanding CI jobs, steps, triggers, schedules, matrices, or required checks, including work added through existing scripts, test discovery, or config | [CI placement](../../references/ci-placement.md); decide purpose, place/frequency, and blocking behavior before editing the affected execution |
 | Changing or diagnosing layout, rendering, navigation integration, accessibility, or platform behavior | The relevant surface: `references/web.md`, `references/mobile.md`, or `references/desktop.md` |
+| Choosing or changing how people complete a task, explore alternatives, or get feedback from a control, including requests for a more enjoyable interaction | [Task completion and exploration](../../references/interaction-design.md) |
 | Deciding ownership or lifetime of UI, URL, draft, cache, or pending-operation state; diagnosing stale responses, optimistic updates, account switching, or restoration | `references/client-state.md` |
 | Changing authentication, token/session handling, access enforcement, or tenant isolation; diagnosing stale permissions or identity changes | `references/identity-access.md` |
 | Scaffolding or adding an Android target, or deciding Android lifecycle, platform integration, tooling, or release behavior | `references/android.md` |
